@@ -383,3 +383,27 @@ test("C♭ major has a ii-V-I for each of its six tonal regions", () => {
     subdominantRelativeMinor: twoFiveOne(NOTES.D.flat, MODES.minor),
   });
 });
+
+for (const { name, root, expected } of majorKeyCases) {
+  test(`${name} has a ii-V-I for each of its six tonal regions`, () => {
+    const actual = twoFiveOnes(regions(root, MODES.major));
+
+    const expectedTwoFiveOnes = Object.fromEntries(
+      Object.entries(expected).map(([region, tonic]) => [
+        region,
+        twoFiveOne(
+          tonic,
+          [
+            "relativeMinor",
+            "dominantRelativeMinor",
+            "subdominantRelativeMinor",
+          ].includes(region)
+            ? MODES.minor
+            : MODES.major,
+        ),
+      ]),
+    );
+
+    assert.deepEqual(actual, expectedTwoFiveOnes);
+  });
+}

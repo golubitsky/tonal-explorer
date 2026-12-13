@@ -23,6 +23,28 @@ const TWO_FIVE_ONE_CHORDS = {
   [NOTES.A.sharp]: [CHORDS.A.sharp, CHORDS.B.sharp, CHORDS.E.sharp],
   [NOTES.F]: [CHORDS.F, CHORDS.G, CHORDS.C],
   [NOTES.E.sharp]: [CHORDS.E.sharp, CHORDS.F.doubleSharp, CHORDS.B.sharp],
+  [NOTES.B.sharp]: [CHORDS.B.sharp, CHORDS.C.doubleSharp, CHORDS.F.doubleSharp],
+  [NOTES.C.doubleSharp]: [
+    CHORDS.C.doubleSharp,
+    CHORDS.D.doubleSharp,
+    CHORDS.G.doubleSharp,
+  ],
+  [NOTES.B.doubleFlat]: [CHORDS.B.doubleFlat, CHORDS.C.flat, CHORDS.F.flat],
+  [NOTES.F.doubleSharp]: [
+    CHORDS.F.doubleSharp,
+    CHORDS.G.doubleSharp,
+    CHORDS.C.doubleSharp,
+  ],
+  [NOTES.G.doubleSharp]: [
+    CHORDS.G.doubleSharp,
+    CHORDS.A.doubleSharp,
+    CHORDS.D.doubleSharp,
+  ],
+  [NOTES.D.doubleSharp]: [
+    CHORDS.D.doubleSharp,
+    CHORDS.E.doubleSharp,
+    CHORDS.A.doubleSharp,
+  ],
 };
 
 export function twoFiveOne(root, mode) {
