@@ -2,6 +2,8 @@ const note = (letter) => {
   const value = new String(letter);
   value.sharp = `${letter}#`;
   value.flat = `${letter}b`;
+  value.doubleSharp = `${letter}##`;
+  value.doubleFlat = `${letter}bb`;
   return value;
 };
 

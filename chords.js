@@ -16,6 +16,8 @@ export const CHORDS = Object.fromEntries(
       ...chordQualities(note),
       sharp: chordQualities(note.sharp),
       flat: chordQualities(note.flat),
+      doubleSharp: chordQualities(note.doubleSharp),
+      doubleFlat: chordQualities(note.doubleFlat),
     },
   ]),
 );
