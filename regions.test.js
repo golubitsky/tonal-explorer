@@ -61,8 +61,288 @@ test("B flat major has six tonal regions", () => {
   });
 });
 
-test("Unknown keys return no tonal regions", () => {
-  assert.deepEqual(regions("unknown", MODES.major), {});
+const majorKeyCases = [
+  {
+    name: "C major",
+    root: NOTES.C,
+    expected: {
+      tonic: NOTES.C,
+      relativeMinor: NOTES.A,
+      dominant: NOTES.G,
+      dominantRelativeMinor: NOTES.E,
+      subdominant: NOTES.F,
+      subdominantRelativeMinor: NOTES.D,
+    },
+  },
+  {
+    name: "C# major",
+    root: NOTES.C.sharp,
+    expected: {
+      tonic: NOTES.C.sharp,
+      relativeMinor: NOTES.A.sharp,
+      dominant: NOTES.G.sharp,
+      dominantRelativeMinor: NOTES.E.sharp,
+      subdominant: NOTES.F.sharp,
+      subdominantRelativeMinor: NOTES.D.sharp,
+    },
+  },
+  {
+    name: "Db major",
+    root: NOTES.D.flat,
+    expected: {
+      tonic: NOTES.D.flat,
+      relativeMinor: NOTES.B.flat,
+      dominant: NOTES.A.flat,
+      dominantRelativeMinor: NOTES.F,
+      subdominant: NOTES.G.flat,
+      subdominantRelativeMinor: NOTES.E.flat,
+    },
+  },
+  {
+    name: "D major",
+    root: NOTES.D,
+    expected: {
+      tonic: NOTES.D,
+      relativeMinor: NOTES.B,
+      dominant: NOTES.A,
+      dominantRelativeMinor: NOTES.F.sharp,
+      subdominant: NOTES.G,
+      subdominantRelativeMinor: NOTES.E,
+    },
+  },
+  {
+    name: "D# major",
+    root: NOTES.D.sharp,
+    expected: {
+      tonic: NOTES.D.sharp,
+      relativeMinor: NOTES.B.sharp,
+      dominant: NOTES.A.sharp,
+      dominantRelativeMinor: NOTES.F.doubleSharp,
+      subdominant: NOTES.G.sharp,
+      subdominantRelativeMinor: NOTES.E.sharp,
+    },
+  },
+  {
+    name: "Eb major",
+    root: NOTES.E.flat,
+    expected: {
+      tonic: NOTES.E.flat,
+      relativeMinor: NOTES.C,
+      dominant: NOTES.B.flat,
+      dominantRelativeMinor: NOTES.G,
+      subdominant: NOTES.A.flat,
+      subdominantRelativeMinor: NOTES.F,
+    },
+  },
+  {
+    name: "E major",
+    root: NOTES.E,
+    expected: {
+      tonic: NOTES.E,
+      relativeMinor: NOTES.C.sharp,
+      dominant: NOTES.B,
+      dominantRelativeMinor: NOTES.G.sharp,
+      subdominant: NOTES.A,
+      subdominantRelativeMinor: NOTES.F.sharp,
+    },
+  },
+  {
+    name: "E# major",
+    root: NOTES.E.sharp,
+    expected: {
+      tonic: NOTES.E.sharp,
+      relativeMinor: NOTES.C.doubleSharp,
+      dominant: NOTES.B.sharp,
+      dominantRelativeMinor: NOTES.G.doubleSharp,
+      subdominant: NOTES.A.sharp,
+      subdominantRelativeMinor: NOTES.F.doubleSharp,
+    },
+  },
+  {
+    name: "Fb major",
+    root: NOTES.F.flat,
+    expected: {
+      tonic: NOTES.F.flat,
+      relativeMinor: NOTES.D.flat,
+      dominant: NOTES.C.flat,
+      dominantRelativeMinor: NOTES.A.flat,
+      subdominant: NOTES.B.doubleFlat,
+      subdominantRelativeMinor: NOTES.G.flat,
+    },
+  },
+  {
+    name: "F major",
+    root: NOTES.F,
+    expected: {
+      tonic: NOTES.F,
+      relativeMinor: NOTES.D,
+      dominant: NOTES.C,
+      dominantRelativeMinor: NOTES.A,
+      subdominant: NOTES.B.flat,
+      subdominantRelativeMinor: NOTES.G,
+    },
+  },
+  {
+    name: "F# major",
+    root: NOTES.F.sharp,
+    expected: {
+      tonic: NOTES.F.sharp,
+      relativeMinor: NOTES.D.sharp,
+      dominant: NOTES.C.sharp,
+      dominantRelativeMinor: NOTES.A.sharp,
+      subdominant: NOTES.B,
+      subdominantRelativeMinor: NOTES.G.sharp,
+    },
+  },
+  {
+    name: "Gb major",
+    root: NOTES.G.flat,
+    expected: {
+      tonic: NOTES.G.flat,
+      relativeMinor: NOTES.E.flat,
+      dominant: NOTES.D.flat,
+      dominantRelativeMinor: NOTES.B.flat,
+      subdominant: NOTES.C.flat,
+      subdominantRelativeMinor: NOTES.A.flat,
+    },
+  },
+  {
+    name: "G major",
+    root: NOTES.G,
+    expected: {
+      tonic: NOTES.G,
+      relativeMinor: NOTES.E,
+      dominant: NOTES.D,
+      dominantRelativeMinor: NOTES.B,
+      subdominant: NOTES.C,
+      subdominantRelativeMinor: NOTES.A,
+    },
+  },
+  {
+    name: "G# major",
+    root: NOTES.G.sharp,
+    expected: {
+      tonic: NOTES.G.sharp,
+      relativeMinor: NOTES.E.sharp,
+      dominant: NOTES.D.sharp,
+      dominantRelativeMinor: NOTES.B.sharp,
+      subdominant: NOTES.C.sharp,
+      subdominantRelativeMinor: NOTES.A.sharp,
+    },
+  },
+  {
+    name: "Ab major",
+    root: NOTES.A.flat,
+    expected: {
+      tonic: NOTES.A.flat,
+      relativeMinor: NOTES.F,
+      dominant: NOTES.E.flat,
+      dominantRelativeMinor: NOTES.C,
+      subdominant: NOTES.D.flat,
+      subdominantRelativeMinor: NOTES.B.flat,
+    },
+  },
+  {
+    name: "A major",
+    root: NOTES.A,
+    expected: {
+      tonic: NOTES.A,
+      relativeMinor: NOTES.F.sharp,
+      dominant: NOTES.E,
+      dominantRelativeMinor: NOTES.C.sharp,
+      subdominant: NOTES.D,
+      subdominantRelativeMinor: NOTES.B,
+    },
+  },
+  {
+    name: "A# major",
+    root: NOTES.A.sharp,
+    expected: {
+      tonic: NOTES.A.sharp,
+      relativeMinor: NOTES.F.doubleSharp,
+      dominant: NOTES.E.sharp,
+      dominantRelativeMinor: NOTES.C.doubleSharp,
+      subdominant: NOTES.D.sharp,
+      subdominantRelativeMinor: NOTES.B.sharp,
+    },
+  },
+  {
+    name: "Bb major",
+    root: NOTES.B.flat,
+    expected: {
+      tonic: NOTES.B.flat,
+      relativeMinor: NOTES.G,
+      dominant: NOTES.F,
+      dominantRelativeMinor: NOTES.D,
+      subdominant: NOTES.E.flat,
+      subdominantRelativeMinor: NOTES.C,
+    },
+  },
+  {
+    name: "B major",
+    root: NOTES.B,
+    expected: {
+      tonic: NOTES.B,
+      relativeMinor: NOTES.G.sharp,
+      dominant: NOTES.F.sharp,
+      dominantRelativeMinor: NOTES.D.sharp,
+      subdominant: NOTES.E,
+      subdominantRelativeMinor: NOTES.C.sharp,
+    },
+  },
+  {
+    name: "Cb major",
+    root: NOTES.C.flat,
+    expected: {
+      tonic: NOTES.C.flat,
+      relativeMinor: NOTES.A.flat,
+      dominant: NOTES.G.flat,
+      dominantRelativeMinor: NOTES.E.flat,
+      subdominant: NOTES.F.flat,
+      subdominantRelativeMinor: NOTES.D.flat,
+    },
+  },
+  {
+    name: "B# major",
+    root: NOTES.B.sharp,
+    expected: {
+      tonic: NOTES.B.sharp,
+      relativeMinor: NOTES.G.doubleSharp,
+      dominant: NOTES.F.doubleSharp,
+      dominantRelativeMinor: NOTES.D.doubleSharp,
+      subdominant: NOTES.E.sharp,
+      subdominantRelativeMinor: NOTES.C.doubleSharp,
+    },
+  },
+];
+
+for (const { name, root, expected } of majorKeyCases) {
+  test(`${name} has six tonal regions`, () => {
+    assert.deepEqual(
+      regions(root, MODES.major),
+      Object.fromEntries(
+        Object.entries(expected).map(([region, tonic]) => [
+          region,
+          {
+            tonic,
+            mode: [
+              "relativeMinor",
+              "dominantRelativeMinor",
+              "subdominantRelativeMinor",
+            ].includes(region)
+              ? MODES.minor
+              : MODES.major,
+          },
+        ]),
+      ),
+    );
+  });
+}
+
+test("Unknown keys throw an error", () => {
+  assert.throws(() => regions("x", MODES.major), {
+    message: "Unsupported key: x",
+  });
 });
 
 test("C major has a ii-V-I for each of its six tonal regions", () => {
