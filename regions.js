@@ -239,7 +239,7 @@ export const KEYS = {
   },
 };
 
-export function regions(key, mode) {
+export function tonalRegions(key, mode) {
   const keyModes = KEYS[key];
 
   if (!keyModes) {
@@ -255,9 +255,9 @@ export function regions(key, mode) {
   return result;
 }
 
-export function twoFiveOnes(key) {
+export function twoFiveOnes(tonalRegions) {
   return Object.fromEntries(
-    Object.entries(key).map(([region, { tonic, mode }]) => [
+    Object.entries(tonalRegions).map(([region, { tonic, mode }]) => [
       region,
       twoFiveOne(tonic, mode),
     ]),

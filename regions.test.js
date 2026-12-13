@@ -1,13 +1,13 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
 
-import { regions, twoFiveOnes } from "./regions.js";
+import { tonalRegions, twoFiveOnes } from "./regions.js";
 import { twoFiveOne } from "./twoFiveOnes.js";
 import { NOTES } from "./notes.js";
 import { MODES } from "./modes.js";
 
 test("C major has six tonal regions", () => {
-  assert.deepEqual(regions(NOTES.C, MODES.major), {
+  assert.deepEqual(tonalRegions(NOTES.C, MODES.major), {
     tonic: { tonic: NOTES.C, mode: MODES.major },
     relativeMinor: { tonic: NOTES.A, mode: MODES.minor },
     dominant: { tonic: NOTES.G, mode: MODES.major },
@@ -18,7 +18,7 @@ test("C major has six tonal regions", () => {
 });
 
 test("C# major has six tonal regions", () => {
-  assert.deepEqual(regions(NOTES.C.sharp, MODES.major), {
+  assert.deepEqual(tonalRegions(NOTES.C.sharp, MODES.major), {
     tonic: { tonic: NOTES.C.sharp, mode: MODES.major },
     relativeMinor: { tonic: NOTES.A.sharp, mode: MODES.minor },
     dominant: { tonic: NOTES.G.sharp, mode: MODES.major },
@@ -29,7 +29,7 @@ test("C# major has six tonal regions", () => {
 });
 
 test("G major has six tonal regions", () => {
-  assert.deepEqual(regions(NOTES.G, MODES.major), {
+  assert.deepEqual(tonalRegions(NOTES.G, MODES.major), {
     tonic: { tonic: NOTES.G, mode: MODES.major },
     relativeMinor: { tonic: NOTES.E, mode: MODES.minor },
     dominant: { tonic: NOTES.D, mode: MODES.major },
@@ -40,7 +40,7 @@ test("G major has six tonal regions", () => {
 });
 
 test("C♭ major has six tonal regions", () => {
-  assert.deepEqual(regions(NOTES.C.flat, MODES.major), {
+  assert.deepEqual(tonalRegions(NOTES.C.flat, MODES.major), {
     tonic: { tonic: NOTES.C.flat, mode: MODES.major },
     relativeMinor: { tonic: NOTES.A.flat, mode: MODES.minor },
     dominant: { tonic: NOTES.G.flat, mode: MODES.major },
@@ -51,7 +51,7 @@ test("C♭ major has six tonal regions", () => {
 });
 
 test("B flat major has six tonal regions", () => {
-  assert.deepEqual(regions(NOTES.B.flat, MODES.major), {
+  assert.deepEqual(tonalRegions(NOTES.B.flat, MODES.major), {
     tonic: { tonic: NOTES.B.flat, mode: MODES.major },
     relativeMinor: { tonic: NOTES.G, mode: MODES.minor },
     dominant: { tonic: NOTES.F, mode: MODES.major },
@@ -319,7 +319,7 @@ const majorKeyCases = [
 for (const { name, root, expected } of majorKeyCases) {
   test(`${name} has six tonal regions`, () => {
     assert.deepEqual(
-      regions(root, MODES.major),
+      tonalRegions(root, MODES.major),
       Object.fromEntries(
         Object.entries(expected).map(([region, tonic]) => [
           region,
@@ -340,13 +340,13 @@ for (const { name, root, expected } of majorKeyCases) {
 }
 
 test("Unknown keys throw an error", () => {
-  assert.throws(() => regions("x", MODES.major), {
+  assert.throws(() => tonalRegions("x", MODES.major), {
     message: "Unsupported key: x",
   });
 });
 
 test("C major has a ii-V-I for each of its six tonal regions", () => {
-  const actual = twoFiveOnes(regions(NOTES.C, MODES.major));
+  const actual = twoFiveOnes(tonalRegions(NOTES.C, MODES.major));
 
   assert.deepEqual(actual, {
     tonic: twoFiveOne(NOTES.C, MODES.major),
@@ -359,7 +359,7 @@ test("C major has a ii-V-I for each of its six tonal regions", () => {
 });
 
 test("C# major has a ii-V-I for each of its six tonal regions", () => {
-  const actual = twoFiveOnes(regions(NOTES.C.sharp, MODES.major));
+  const actual = twoFiveOnes(tonalRegions(NOTES.C.sharp, MODES.major));
 
   assert.deepEqual(actual, {
     tonic: twoFiveOne(NOTES.C.sharp, MODES.major),
@@ -372,7 +372,7 @@ test("C# major has a ii-V-I for each of its six tonal regions", () => {
 });
 
 test("C♭ major has a ii-V-I for each of its six tonal regions", () => {
-  const actual = twoFiveOnes(regions(NOTES.C.flat, MODES.major));
+  const actual = twoFiveOnes(tonalRegions(NOTES.C.flat, MODES.major));
 
   assert.deepEqual(actual, {
     tonic: twoFiveOne(NOTES.C.flat, MODES.major),
@@ -386,7 +386,7 @@ test("C♭ major has a ii-V-I for each of its six tonal regions", () => {
 
 for (const { name, root, expected } of majorKeyCases) {
   test(`${name} has a ii-V-I for each of its six tonal regions`, () => {
-    const actual = twoFiveOnes(regions(root, MODES.major));
+    const actual = twoFiveOnes(tonalRegions(root, MODES.major));
 
     const expectedTwoFiveOnes = Object.fromEntries(
       Object.entries(expected).map(([region, tonic]) => [
