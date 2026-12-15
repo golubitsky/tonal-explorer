@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tonal Explorer</title>
+
+    <style>
+      .regions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        max-width: 500px;
+      }
+
+      .region {
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+
+      .region h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+      }
+
+      .region p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tonal Explorer</h1>
+    <label for="key">Key:</label>
+    <select id="key"></select>
+    <div id="output" class="regions"></div>
+
+    <script type="module">
+      import { MODES } from "./modes.js";
+      import { KEYS, tonalRegions, twoFiveOnes } from "./regions.js";
+
+      const labels = {
+        dominantRelativeMinor: "Dominant relative minor (m)",
+        relativeMinor: "Relative minor (sm)",
+        subdominantRelativeMinor: "Subdominant relative minor (dor)",
+        dominant: "Dominant (D)",
+        tonic: "Tonic (T)",
+        subdominant: "Subdominant (SD)",
+      };
+
+      const order = [
+        "dominantRelativeMinor",
+        "dominant",
+        "relativeMinor",
+        "tonic",
+        "subdominantRelativeMinor",
+        "subdominant",
+      ];
+
+      const keySelector = document.querySelector("#key");
+
+      Object.keys(KEYS).forEach((key) => {
+        const option = document.createElement("option");
+
+        option.value = key;
+        option.textContent = `${key.replace("b", "♭").replace("#", "♯")} major`;
+
+        keySelector.append(option);
+      });
+
+      function render() {
+        const key = keySelector.value;
+        const regions = twoFiveOnes(tonalRegions(key, MODES.major));
+
+        document.querySelector("#output").innerHTML = order
+          .map(
+            (region) => `
+        <div class="region">
+          <h2>${labels[region]}</h2>
+          <p>${regions[region].join(" → ")}</p>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      keySelector.addEventListener("change", render);
+
+      keySelector.value = "D";
+      render();
+    </script>
+  </body>
+</html>
