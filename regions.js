@@ -24,6 +24,21 @@ const majorKey = ({
   },
 });
 
+export const COMMON_KEYS = [
+  "C",
+  "G",
+  "D",
+  "A",
+  "E",
+  "B",
+  "F#",
+  "Db",
+  "Ab",
+  "Eb",
+  "Bb",
+  "F",
+];
+
 export const KEYS = {
   C: {
     [MODES.major]: majorKey({

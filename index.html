@@ -58,13 +58,17 @@
   </head>
   <body>
     <h1>Tonal Explorer</h1>
-    <label for="key">Key:</label>
+    <p>Key:</p>
     <div id="key-selector" class="key-selector"></div>
     <div id="output" class="regions"></div>
 
     <script type="module">
       import { MODES } from "./modes.js";
-      import { KEYS, tonalRegions, twoFiveOnes } from "./regions.js";
+      import {
+        COMMON_KEYS,
+        tonalRegions,
+        twoFiveOnes,
+      } from "./regions.js";
 
       const labels = {
         dominantRelativeMinor: "Dominant relative minor (m)",
@@ -87,7 +91,7 @@
       const keySelector = document.querySelector("#key-selector");
       let selectedKey = "C";
 
-      Object.keys(KEYS).forEach((key) => {
+      COMMON_KEYS.forEach((key) => {
         const button = document.createElement("button");
         button.className = "key-option";
         button.textContent = key.replace("b", "♭").replace("#", "♯");
@@ -102,8 +106,10 @@
 
       function render() {
         keySelector.querySelectorAll("button").forEach((button, index) => {
-          const key = Object.keys(KEYS)[index];
-          button.classList.toggle("selected", key === selectedKey);
+          button.classList.toggle(
+            "selected",
+            COMMON_KEYS[index] === selectedKey,
+          );
         });
 
         const regions = twoFiveOnes(tonalRegions(selectedKey, MODES.major));
@@ -120,9 +126,6 @@
           .join("");
       }
 
-      keySelector.addEventListener("change", render);
-
-      keySelector.value = "D";
       render();
     </script>
   </body>
