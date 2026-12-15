@@ -27,12 +27,39 @@
       .region p {
         margin: 0;
       }
+
+      .key-selector {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding: 0.5rem 0;
+        scrollbar-width: none;
+      }
+
+      .key-selector::-webkit-scrollbar {
+        display: none;
+      }
+
+      .key-option {
+        flex: 0 0 auto;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: white;
+        cursor: pointer;
+      }
+
+      .key-option.selected {
+        background: #222;
+        color: white;
+        border-color: #222;
+      }
     </style>
   </head>
   <body>
     <h1>Tonal Explorer</h1>
     <label for="key">Key:</label>
-    <select id="key"></select>
+    <div id="key-selector" class="key-selector"></div>
     <div id="output" class="regions"></div>
 
     <script type="module">
@@ -57,20 +84,29 @@
         "subdominant",
       ];
 
-      const keySelector = document.querySelector("#key");
+      const keySelector = document.querySelector("#key-selector");
+      let selectedKey = "C";
 
       Object.keys(KEYS).forEach((key) => {
-        const option = document.createElement("option");
+        const button = document.createElement("button");
+        button.className = "key-option";
+        button.textContent = key.replace("b", "♭").replace("#", "♯");
 
-        option.value = key;
-        option.textContent = `${key.replace("b", "♭").replace("#", "♯")} major`;
+        button.addEventListener("click", () => {
+          selectedKey = key;
+          render();
+        });
 
-        keySelector.append(option);
+        keySelector.append(button);
       });
 
       function render() {
-        const key = keySelector.value;
-        const regions = twoFiveOnes(tonalRegions(key, MODES.major));
+        keySelector.querySelectorAll("button").forEach((button, index) => {
+          const key = Object.keys(KEYS)[index];
+          button.classList.toggle("selected", key === selectedKey);
+        });
+
+        const regions = twoFiveOnes(tonalRegions(selectedKey, MODES.major));
 
         document.querySelector("#output").innerHTML = order
           .map(
