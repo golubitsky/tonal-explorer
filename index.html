@@ -54,6 +54,21 @@
         color: white;
         border-color: #222;
       }
+
+      .region {
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: white;
+        text-align: left;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      #message {
+        margin-top: 1rem;
+        color: #666;
+      }
     </style>
   </head>
   <body>
@@ -61,14 +76,11 @@
     <p>Key:</p>
     <div id="key-selector" class="key-selector"></div>
     <div id="output" class="regions"></div>
+    <div id="message" role="status"></div>
 
     <script type="module">
       import { MODES } from "./modes.js";
-      import {
-        COMMON_KEYS,
-        tonalRegions,
-        twoFiveOnes,
-      } from "./regions.js";
+      import { COMMON_KEYS, tonalRegions, twoFiveOnes } from "./regions.js";
 
       const labels = {
         dominantRelativeMinor: "Dominant relative minor (m)",
@@ -112,18 +124,41 @@
           );
         });
 
-        const regions = twoFiveOnes(tonalRegions(selectedKey, MODES.major));
+        const tonalRegionsForKey = tonalRegions(selectedKey, MODES.major);
+        const progressions = twoFiveOnes(tonalRegionsForKey);
 
         document.querySelector("#output").innerHTML = order
           .map(
             (region) => `
-        <div class="region">
-          <h2>${labels[region]}</h2>
-          <p>${regions[region].join(" → ")}</p>
-        </div>
-      `,
+                        <button class="region"
+                                data-tonic="${tonalRegionsForKey[region].tonic}"
+                                data-mode="${tonalRegionsForKey[region].mode}">
+                            <h2>${labels[region]}</h2>
+                            <p>${progressions[region].join(" → ")}</p>
+                        </button>
+                        `,
           )
           .join("");
+
+        document.querySelectorAll(".region").forEach((card) => {
+          card.addEventListener("click", () => {
+            const { tonic, mode } = card.dataset;
+
+            if (mode === MODES.minor) {
+              message.textContent = `Navigation to ${tonic} ${mode} is not yet supported.`;
+              return;
+            }
+
+            if (!COMMON_KEYS.includes(tonic)) {
+              message.textContent = `Enharmonic navigation to ${tonic} is not yet supported.`;
+              return;
+            }
+
+            message.textContent = "";
+            selectedKey = tonic;
+            render();
+          });
+        });
       }
 
       render();
