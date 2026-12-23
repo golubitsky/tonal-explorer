@@ -24,6 +24,40 @@ const majorKey = ({
   },
 });
 
+const minorKey = ({
+  tonic,
+  minorFive,
+  minorSubdominant,
+  relativeMajor,
+  parallelMajor,
+  dominant,
+}) => ({
+  tonic: {
+    tonic,
+    mode: MODES.minor,
+  },
+  parallelMajor: {
+    tonic: parallelMajor,
+    mode: MODES.major,
+  },
+  relativeMajor: {
+    tonic: relativeMajor,
+    mode: MODES.major,
+  },
+  minorSubdominant: {
+    tonic: minorSubdominant,
+    mode: MODES.minor,
+  },
+  minorFive: {
+    tonic: minorFive,
+    mode: MODES.minor,
+  },
+  dominant: {
+    tonic: dominant,
+    mode: MODES.major,
+  },
+});
+
 export const COMMON_KEYS = [
   "C",
   "G",
@@ -48,6 +82,14 @@ export const KEYS = {
       dominantRelativeMinor: NOTES.E,
       subdominant: NOTES.F,
       subdominantRelativeMinor: NOTES.D,
+    }),
+    [MODES.minor]: minorKey({
+      tonic: NOTES.C,
+      parallelMajor: NOTES.C,
+      relativeMajor: NOTES.E.flat,
+      minorSubdominant: NOTES.F,
+      minorFive: NOTES.G,
+      dominant: NOTES.G,
     }),
   },
   D: {
@@ -89,6 +131,14 @@ export const KEYS = {
       subdominant: NOTES.C,
       subdominantRelativeMinor: NOTES.A,
     }),
+    [MODES.minor]: minorKey({
+      tonic: NOTES.G,
+      parallelMajor: NOTES.G,
+      relativeMajor: NOTES.B.flat,
+      minorSubdominant: NOTES.C,
+      minorFive: NOTES.D,
+      dominant: NOTES.D,
+    }),
   },
   A: {
     [MODES.major]: majorKey({
@@ -98,6 +148,14 @@ export const KEYS = {
       dominantRelativeMinor: NOTES.C.sharp,
       subdominant: NOTES.D,
       subdominantRelativeMinor: NOTES.B,
+    }),
+    [MODES.minor]: minorKey({
+      tonic: NOTES.A,
+      parallelMajor: NOTES.A,
+      relativeMajor: NOTES.C,
+      minorSubdominant: NOTES.D,
+      minorFive: NOTES.E,
+      dominant: NOTES.E,
     }),
   },
   B: {
@@ -119,6 +177,14 @@ export const KEYS = {
       dominantRelativeMinor: NOTES.E.sharp,
       subdominant: NOTES.F.sharp,
       subdominantRelativeMinor: NOTES.D.sharp,
+    }),
+    [MODES.minor]: minorKey({
+      tonic: NOTES.C.sharp,
+      parallelMajor: NOTES.C.sharp,
+      relativeMajor: NOTES.E,
+      minorSubdominant: NOTES.F.sharp,
+      minorFive: NOTES.G.sharp,
+      dominant: NOTES.G.sharp,
     }),
   },
   [NOTES.D.sharp]: {
@@ -250,6 +316,14 @@ export const KEYS = {
       dominantRelativeMinor: NOTES.D,
       subdominant: NOTES.E.flat,
       subdominantRelativeMinor: NOTES.C,
+    }),
+    [MODES.minor]: minorKey({
+      tonic: NOTES.B.flat,
+      parallelMajor: NOTES.B.flat,
+      relativeMajor: NOTES.D.flat,
+      minorSubdominant: NOTES.E.flat,
+      minorFive: NOTES.F,
+      dominant: NOTES.F,
     }),
   },
 };

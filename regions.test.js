@@ -61,6 +61,61 @@ test("B flat major has six tonal regions", () => {
   });
 });
 
+test("A minor has six tonal regions", () => {
+  assert.deepEqual(tonalRegions(NOTES.A, MODES.minor), {
+    tonic: { tonic: NOTES.A, mode: MODES.minor },
+    parallelMajor: { tonic: NOTES.A, mode: MODES.major },
+    relativeMajor: { tonic: NOTES.C, mode: MODES.major },
+    minorSubdominant: { tonic: NOTES.D, mode: MODES.minor },
+    minorFive: { tonic: NOTES.E, mode: MODES.minor },
+    dominant: { tonic: NOTES.E, mode: MODES.major },
+  });
+});
+
+test("C# minor has six tonal regions", () => {
+  assert.deepEqual(tonalRegions(NOTES.C.sharp, MODES.minor), {
+    tonic: { tonic: NOTES.C.sharp, mode: MODES.minor },
+    parallelMajor: { tonic: NOTES.C.sharp, mode: MODES.major },
+    relativeMajor: { tonic: NOTES.E, mode: MODES.major },
+    minorSubdominant: { tonic: NOTES.F.sharp, mode: MODES.minor },
+    minorFive: { tonic: NOTES.G.sharp, mode: MODES.minor },
+    dominant: { tonic: NOTES.G.sharp, mode: MODES.major },
+  });
+});
+
+test("G minor has six tonal regions", () => {
+  assert.deepEqual(tonalRegions(NOTES.G, MODES.minor), {
+    tonic: { tonic: NOTES.G, mode: MODES.minor },
+    parallelMajor: { tonic: NOTES.G, mode: MODES.major },
+    relativeMajor: { tonic: NOTES.B.flat, mode: MODES.major },
+    minorSubdominant: { tonic: NOTES.C, mode: MODES.minor },
+    minorFive: { tonic: NOTES.D, mode: MODES.minor },
+    dominant: { tonic: NOTES.D, mode: MODES.major },
+  });
+});
+
+test("C minor has six tonal regions", () => {
+  assert.deepEqual(tonalRegions(NOTES.C, MODES.minor), {
+    tonic: { tonic: NOTES.C, mode: MODES.minor },
+    parallelMajor: { tonic: NOTES.C, mode: MODES.major },
+    relativeMajor: { tonic: NOTES.E.flat, mode: MODES.major },
+    minorSubdominant: { tonic: NOTES.F, mode: MODES.minor },
+    minorFive: { tonic: NOTES.G, mode: MODES.minor },
+    dominant: { tonic: NOTES.G, mode: MODES.major },
+  });
+});
+
+test("B♭ minor has six tonal regions", () => {
+  assert.deepEqual(tonalRegions(NOTES.B.flat, MODES.minor), {
+    tonic: { tonic: NOTES.B.flat, mode: MODES.minor },
+    parallelMajor: { tonic: NOTES.B.flat, mode: MODES.major },
+    relativeMajor: { tonic: NOTES.D.flat, mode: MODES.major },
+    minorSubdominant: { tonic: NOTES.E.flat, mode: MODES.minor },
+    minorFive: { tonic: NOTES.F, mode: MODES.minor },
+    dominant: { tonic: NOTES.F, mode: MODES.major },
+  });
+});
+
 const majorKeyCases = [
   {
     name: "C major",
