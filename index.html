@@ -137,47 +137,101 @@
           grid-template-columns: 1fr;
         }
       }
+
+      .key-hint {
+        margin-top: -0.5rem;
+        color: #51575d;
+        font-size: 0.75rem;
+      }
     </style>
   </head>
   <body>
     <h1>Tonal Explorer</h1>
     <p>Key:</p>
+    <p class="key-hint">
+      Click the selected key again to switch between major and minor.
+    </p>
     <div id="key-selector" class="key-selector"></div>
     <div id="output" class="regions"></div>
     <div id="message" role="status"></div>
 
     <script type="module">
       import { MODES } from "./modes.js";
-      import { COMMON_KEYS, tonalRegions, twoFiveOnes } from "./regions.js";
+      import {
+        COMMON_KEYS,
+        KEYS,
+        tonalRegions,
+        twoFiveOnes,
+      } from "./regions.js";
 
       const labels = {
+        // Major regions
         dominantRelativeMinor: "Dominant relative minor (m)",
         relativeMinor: "Relative minor (sm)",
-        subdominantRelativeMinor: "Subdominant relative minor (dor)",
         dominant: "Dominant (D)",
         tonic: "Tonic (T)",
+        subdominantRelativeMinor: "Subdominant relative minor (dor)",
         subdominant: "Subdominant (SD)",
+
+        // Minor regions
+        parallelMajor: "Parallel major (T)",
+        relativeMajor: "Relative major (M)",
+        minorSubdominant: "Minor subdominant (iv)",
+        minorFive: "Minor five (v)",
       };
 
-      const order = [
-        "dominantRelativeMinor",
-        "dominant",
-        "relativeMinor",
-        "tonic",
-        "subdominantRelativeMinor",
-        "subdominant",
-      ];
+      const orders = {
+        [MODES.major]: [
+          "dominantRelativeMinor",
+          "dominant",
+          "relativeMinor",
+          "tonic",
+          "subdominantRelativeMinor",
+          "subdominant",
+        ],
+        [MODES.minor]: [
+          "tonic",
+          "parallelMajor",
+          "relativeMajor",
+          "minorSubdominant",
+          "minorFive",
+          "dominant",
+        ],
+      };
 
       const keySelector = document.querySelector("#key-selector");
+      const output = document.querySelector("#output");
+      const message = document.querySelector("#message");
+
       let selectedKey = "C";
+      let selectedMode = MODES.major;
+
+      // Each key remembers its own mode.
+      const keyModes = Object.fromEntries(
+        COMMON_KEYS.map((key) => [key, MODES.major]),
+      );
 
       COMMON_KEYS.forEach((key) => {
         const button = document.createElement("button");
         button.className = "key-option";
-        button.textContent = key.replace("b", "♭").replace("#", "♯");
 
         button.addEventListener("click", () => {
+          const nextMode =
+            keyModes[key] === MODES.major ? MODES.minor : MODES.major;
+
+          if (key === selectedKey) {
+            if (!KEYS[key]?.[nextMode]) {
+              message.textContent = `Navigation to ${key} ${nextMode} is not yet supported.`;
+              return;
+            }
+
+            keyModes[key] = nextMode;
+          }
+
           selectedKey = key;
+          selectedMode = keyModes[key];
+
+          message.textContent = "";
           render();
         });
 
@@ -186,44 +240,49 @@
 
       function render() {
         keySelector.querySelectorAll("button").forEach((button, index) => {
-          button.classList.toggle(
-            "selected",
-            COMMON_KEYS[index] === selectedKey,
-          );
+          const key = COMMON_KEYS[index];
+          const displayKey = key.replace("b", "♭").replace("#", "♯");
+          const mode = keyModes[key];
+
+          button.textContent = `${displayKey} ${mode === MODES.major ? "Major" : "Minor"}`;
+
+          button.classList.toggle("selected", key === selectedKey);
         });
 
-        const tonalRegionsForKey = tonalRegions(selectedKey, MODES.major);
+        const tonalRegionsForKey = tonalRegions(selectedKey, selectedMode);
         const progressions = twoFiveOnes(tonalRegionsForKey);
 
-        document.querySelector("#output").innerHTML = order
+        output.innerHTML = orders[selectedMode]
           .map(
             (region) => `
-                        <button class="region"
-                                data-tonic="${tonalRegionsForKey[region].tonic}"
-                                data-mode="${tonalRegionsForKey[region].mode}">
-                            <h2>${labels[region]}</h2>
-                            <p>${progressions[region].join(" → ")}</p>
-                        </button>
-                        `,
+          <button class="region"
+                  data-tonic="${tonalRegionsForKey[region].tonic}"
+                  data-mode="${tonalRegionsForKey[region].mode}">
+            <h2>${labels[region]}</h2>
+            <p>${progressions[region].join(" → ")}</p>
+          </button>
+        `,
           )
           .join("");
 
-        document.querySelectorAll(".region").forEach((card) => {
+        output.querySelectorAll(".region").forEach((card) => {
           card.addEventListener("click", () => {
             const { tonic, mode } = card.dataset;
 
-            if (mode === MODES.minor) {
-              message.textContent = `Navigation to ${tonic} ${mode} is not yet supported.`;
+            if (!COMMON_KEYS.includes(tonic)) {
+              message.textContent = `Navigation to ${tonic} (enharmonic to a common key) is not yet supported.`;
               return;
             }
 
-            if (!COMMON_KEYS.includes(tonic)) {
-              message.textContent = `Enharmonic navigation to ${tonic} is not yet supported.`;
+            if (!KEYS[tonic]?.[mode]) {
+              message.textContent = `Navigation to ${tonic} ${mode} is not yet supported.`;
               return;
             }
 
             message.textContent = "";
             selectedKey = tonic;
+            selectedMode = mode;
+            keyModes[tonic] = mode;
             render();
           });
         });
